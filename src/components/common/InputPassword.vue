@@ -27,7 +27,7 @@ const props = defineProps({
   placeholder: String,
   state: {
     type: Boolean,
-    default: "true",
+    default: true,
   },
   modelValue: String,
 });
@@ -46,8 +46,8 @@ function togglePassword() {
 
 function passwordIcon() {
   return isPassword.value
-    ? "/public/icons/Oneyes.svg"
-    : "/public/icons/Offeyes.svg";
+    ? "/icons/Oneyes.svg"
+    : "/icons/Offeyes.svg";
 }
 </script>
 <style scoped>

@@ -1,7 +1,7 @@
 <template>
   <div class="page">
     <div class="container">
-      <form class="form-wrapper">
+      <form class="form-wrapper" @submit.prevent="login">
         <div class="login-heading-text">
           <h1>Log in to your account</h1>
           <p>Welcome back! Please enter your credentials</p>
@@ -27,16 +27,30 @@
     </div>
   </div>
 </template>
+
 <script setup lang="ts">
 import InputPassword from "../components/common/InputPassword.vue";
 import InputText from "../components/common/InputText.vue";
 import { ref } from "vue";
+import { useUserStore } from "../store/userStore.ts";
+
+const userStore = useUserStore()
 
 const data = ref({
   email: "",
   password: "",
 });
+
+const login = async () => {
+  try {
+    const user = await userStore.login(data.value)
+    userStore.storeToken(user.data.data.access_token)
+  } catch (error) {
+    console.error(error)
+  }
+}
 </script>
+
 <style scoped>
 .page {
   min-height: 100vh;
