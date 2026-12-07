@@ -14,7 +14,31 @@ export const useUserStore = defineStore('user', {
 
   actions: {
     login: handleStoreHttpActions(
-      async (data) => (await http.post('/api/auth/signin', data))
+      async (data) => (await http.post('/auth/signin', data))
+    ),
+
+    createUser: handleStoreHttpActions(
+      async (data) => (await http.post('/user/', data))
+    ),
+
+    getUser: handleStoreHttpActions(
+      async (id) => (await http.get(`/user/${id}`))
+    ),
+
+    getUsers: handleStoreHttpActions(
+      async () => (await http.get('/user/'))
+    ),
+
+    updateUser: handleStoreHttpActions(
+      async (id, data) => (await http.patch(`/user/${id}`, data))
+    ),
+
+    resetPassword: handleStoreHttpActions(
+      async (id, data) => (await http.patch(`/user/${id}/reset-password`, data))
+    ),
+
+    deleteUser: handleStoreHttpActions(
+      async (id) => (await http.delete(`/user/${id}`))
     ),
 
     logout() {
@@ -23,6 +47,7 @@ export const useUserStore = defineStore('user', {
     },
 
     storeToken (token: string) {
+      this.token = token
       localStorage.setItem("access_token", token)
     }
   }
