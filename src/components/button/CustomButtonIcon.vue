@@ -1,7 +1,7 @@
 <template>
-  <div class="button-container">
-      <img class="icon" :src="`/icons/button/${props.icon}.svg`"/>
-  </div>
+  <button class="button-container">
+    <img class="icon" :src="`/icons/button/${props.icon}.svg`"/>
+  </button>
 </template>
 
 <script setup lang="ts">
@@ -16,6 +16,8 @@ const props = defineProps<{
   width: fit-content;
   cursor: pointer;
   transition: all 0.3s ease;
+  border: none;
+  background-color: transparent;
 
   .icon {
     width: 18px;
@@ -25,6 +27,7 @@ const props = defineProps<{
 
   &:hover {
     transform: translateY(-2px);
+    background-color: --gray;
   }
 
   &:active {
