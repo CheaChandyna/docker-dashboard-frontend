@@ -5,7 +5,11 @@
     '--hover-bg-color': hexColor,
   }">
     <div class="content">
-      <img class="icon" :src="`/icons/button/${props.icon}.svg`"/>
+      <span
+        class="icon"
+        aria-hidden="true"
+        :style="{ '--icon-mask': `url('/icons/button/${props.icon}.svg')` }"
+      />
       <p class="label">{{ props.label }}</p>
     </div>
   </div>
@@ -39,9 +43,13 @@ const props = withDefaults(
     gap: 0.5rem;
 
     .icon {
+      display: block;
       width: 20px;
       height: 20px;
-      transition: all 0.3s ease;
+      flex: 0 0 20px;
+      background-color: currentColor;
+      -webkit-mask: var(--icon-mask) center / contain no-repeat;
+      mask: var(--icon-mask) center / contain no-repeat;
     }
 
     .label {
