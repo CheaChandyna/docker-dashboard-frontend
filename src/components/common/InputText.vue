@@ -1,16 +1,14 @@
 <template>
-  <div class="input-container">
-    <div class="text-wrapper">
-      <label for="id" class="input-label-style">{{ label }}</label>
-      <input
-        :type="type"
-        :id="id"
-        class="input-box-style"
-        :placeholder="placeholder"
-        v-model="data"
-        required
-      />
-    </div>
+  <div class="text-wrapper">
+    <label for="id" class="input-label-style">{{ label }}</label>
+    <input
+      :type="type"
+      :id="id"
+      class="input-box-style"
+      :placeholder="placeholder"
+      v-model="data"
+      required
+    />
   </div>
 </template>
 <script setup lang="ts">

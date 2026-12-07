@@ -1,11 +1,11 @@
 import { createRouter, createWebHistory } from "vue-router";
 import MainLayout from "../layouts/MainLayout.vue";
 import HomePage from "../pages/HomePage.vue";
-import UsersListingPage from "../pages/UsersListingPage.vue";
 import SimpleLayout from "../layouts/SimpleLayout.vue";
 import LoginPage from "../pages/LoginPage.vue";
 import { containerRouter } from "./containerRouter";
 import { manageRouter } from "./manageRouter";
+import { userRouter } from "./userRouter";
 import { useUserStore } from "../store/userStore.ts";
 
 const router = createRouter({
@@ -14,44 +14,36 @@ const router = createRouter({
     {
       path: '/',
       component: MainLayout,
+      meta: { requiresAuth: true },
       children: [
         {
           path: '',
           name: 'home',
           component: HomePage
         },
-        {
-          path: '/users',
-          name: 'users-page',
-          component: UsersListingPage
-        },
+        ...userRouter,
         ...containerRouter,
         ...manageRouter,
       ]
     },
     {
       path: '/login',
-      component: SimpleLayout,
-      children: [
-        {
-          path: '',
-          name: 'login-page',
-          component: LoginPage
-        }
-      ]
-    }
+      name: 'login-page',
+      component: LoginPage,
+      meta: { unAuth: true },
+    },
   ],
 })
 
-router.beforeEach(async (to, form, next) => {
+router.beforeEach(async (to) => {
   const userStore = useUserStore()
 
   if(to.meta.requiresAuth && !userStore.isAuthenticated) {
-    next('home')
-  } else if (to.path === '/login' && userStore.isAuthenticated) {
-    next('/')
-  } else {
-    next()
+    return '/login'
+  } 
+
+  if (to.meta.unAuth && userStore.isAuthenticated) {
+    return '/'
   }
 })
 

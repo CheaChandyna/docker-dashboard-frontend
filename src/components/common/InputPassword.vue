@@ -1,21 +1,19 @@
 <template>
-  <div class="input-container">
-    <div class="password-wrapper">
-      <label for="id" class="input-label-style">{{ label }}</label>
-      <div class="passsword-container">
-        <input
-          :type="isPassword ? 'text' : 'password'"
-          :id="id"
-          :placeholder="placeholder"
-          class="input-box-style"
-          :class="state ? ' ' : 'error-input'"
-          v-model="data"
-          required
-        />
-        <button type="button" class="toggle-button" @click="togglePassword">
-          <img :src="passwordIcon()" alt="Toggle password" />
-        </button>
-      </div>
+  <div class="password-wrapper">
+    <label for="id" class="input-label-style">{{ label }}</label>
+    <div class="passsword-container">
+      <input
+        :type="isPassword ? 'text' : 'password'"
+        :id="id"
+        :placeholder="placeholder"
+        class="input-box-style"
+        :class="state ? ' ' : 'error-input'"
+        v-model="data"
+        required
+      />
+      <button type="button" class="toggle-button" @click="togglePassword">
+        <img :src="passwordIcon()" alt="Toggle password" />
+      </button>
     </div>
   </div>
 </template>
@@ -59,11 +57,14 @@ function passwordIcon() {
 
 .toggle-button {
   right: 0.75rem;
+  top: 50%;
   border: none;
-  transform: translateY(60%);
+  transform: translateY(-50%);
   cursor: pointer;
-  background-color: none;
+  background-color: transparent;
   position: absolute;
+  display: flex;
+  align-items: center;
 }
 
 .toggle-button img {
@@ -73,6 +74,8 @@ function passwordIcon() {
 
 .passsword-container {
   position: relative;
+  display: flex;
   align-items: center;
+  width: fit-content;
 }
 </style>
